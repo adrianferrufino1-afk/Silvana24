@@ -1,22 +1,12 @@
-/**
- * Crea el Google Form de inscripción al Taller de Verano 2027
- * y una hoja de cálculo nueva para guardar las respuestas.
- *
- * Cómo usarlo:
- * 1. Entra a https://script.google.com y haz clic en "Nuevo proyecto".
- * 2. Borra todo lo que aparece y pega este código.
- * 3. Haz clic en "Ejecutar" (▶) y acepta los permisos.
- * 4. Abre "Registro de ejecución": ahí salen los links del formulario.
- */
 function crearFormularioTaller() {
-  var form = FormApp.create('Inscripción – Taller de Verano 2027');
+  var form = FormApp.create('Inscripción - Taller de Verano 2027');
 
   form.setDescription(
     '¡Bienvenidos al Taller de Verano 2027!\n' +
     'Inicio: lunes 4 de enero de 2027.\n\n' +
     'Llena este formulario para inscribir al alumno. ' +
     'Si vas a inscribir a más de un hijo(a), llena un formulario por cada uno.\n\n' +
-    '⚠️ IMPORTANTE: Los horarios se asignan por ORDEN DE REGISTRO. ' +
+    'IMPORTANTE: Los horarios se asignan por ORDEN DE REGISTRO. ' +
     'No podemos prometer el horario exacto que elijas. ' +
     'Por eso te pedimos marcar varias opciones de horario (mínimo 2) y ser lo más flexible posible, ' +
     'así podremos acomodarte de la mejor manera.\n\n' +
@@ -31,7 +21,6 @@ function crearFormularioTaller() {
   form.setCollectEmail(false);
   form.setAllowResponseEdits(false);
 
-  // ---------- Página 1: datos ----------
   form.addTextItem()
     .setTitle('Nombre completo del alumno')
     .setRequired(true);
@@ -45,7 +34,7 @@ function crearFormularioTaller() {
     .setHelpText('Te contactaremos a este número para confirmar el horario.')
     .setValidation(
       FormApp.createTextValidation()
-        .requireTextMatchesPattern('^[0-9+ ()\\-]{7,20}$')
+        .requireTextMatchesPattern('^[-0-9+ ()]{7,20}$')
         .setHelpText('Escribe un número de celular válido (solo números).')
         .build()
     )
@@ -61,7 +50,6 @@ function crearFormularioTaller() {
     .setTitle('¿Qué instrumento va a tomar?')
     .setRequired(true);
 
-  // Horas de clase (cada clase dura 30 minutos)
   var manana = ['9:00 a.m.', '9:30 a.m.', '10:00 a.m.', '10:30 a.m.', '11:00 a.m.', '11:30 a.m.'];
 
   var ayudaGrid =
@@ -69,7 +57,6 @@ function crearFormularioTaller() {
     'Mientras más opciones marques, más fácil será acomodarte. ' +
     'Fíjate en los días y horas de cada maestro(a).';
 
-  // ---------- Sección: Violín ----------
   var pagViolin = form.addPageBreakItem()
     .setTitle('Violín')
     .setHelpText('Estos son los maestros de violín y sus horarios disponibles.');
@@ -78,11 +65,11 @@ function crearFormularioTaller() {
     .setTitle('Maestro(a) y turno que prefieres')
     .setHelpText('Puedes marcar más de una opción.')
     .setChoiceValues([
-      'Michelle Balderrama – Matutino (Lun, Mar, Mié, Vie y Sáb) de 9:00 a 12:00',
-      'Michelle Balderrama – Vespertino (Lun, Mar, Mié, Vie y Sáb) de 2:30 a 7:00 p.m.',
-      'Alejandra Macías – Vespertino (Mar, Mié y Jue) de 2:00 a 6:00 p.m.',
-      'Darío Macías – Vespertino (Lunes) de 3:00 a 6:00 p.m.',
-      'Luz Misme (Sala 2) – Vespertino (Lun, Mié y Vie) de 2:00 a 6:00 p.m.',
+      'Michelle Balderrama - Matutino (Lun, Mar, Mié, Vie y Sáb) de 9:00 a 12:00',
+      'Michelle Balderrama - Vespertino (Lun, Mar, Mié, Vie y Sáb) de 2:30 a 7:00 p.m.',
+      'Alejandra Macías - Vespertino (Mar, Mié y Jue) de 2:00 a 6:00 p.m.',
+      'Darío Macías - Vespertino (Lunes) de 3:00 a 6:00 p.m.',
+      'Luz Misme (Sala 2) - Vespertino (Lun, Mié y Vie) de 2:00 a 6:00 p.m.',
       'Cualquier maestro(a) de violín, soy flexible'
     ])
     .setRequired(true);
@@ -96,7 +83,6 @@ function crearFormularioTaller() {
     ]))
     .setColumns(['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']);
 
-  // ---------- Sección: Piano ----------
   var pagPiano = form.addPageBreakItem()
     .setTitle('Piano')
     .setHelpText(
@@ -110,7 +96,6 @@ function crearFormularioTaller() {
     .setRows(['1:30 p.m.', '2:00 p.m.', '2:30 p.m.', '3:00 p.m.', '3:30 p.m.', '4:00 p.m.'])
     .setColumns(['Mar', 'Jue']);
 
-  // ---------- Sección: Guitarra ----------
   var pagGuitarra = form.addPageBreakItem()
     .setTitle('Guitarra')
     .setHelpText('Maestro: Guido Coronel');
@@ -119,8 +104,8 @@ function crearFormularioTaller() {
     .setTitle('Turno que prefieres')
     .setHelpText('Puedes marcar los dos.')
     .setChoiceValues([
-      'Guido Coronel – Matutino (Lun, Mié y Vie) de 9:00 a 12:00',
-      'Guido Coronel – Vespertino (Lun, Mié y Vie) de 2:00 a 6:00 p.m.'
+      'Guido Coronel - Matutino (Lun, Mié y Vie) de 9:00 a 12:00',
+      'Guido Coronel - Vespertino (Lun, Mié y Vie) de 2:00 a 6:00 p.m.'
     ])
     .setRequired(true);
 
@@ -133,7 +118,6 @@ function crearFormularioTaller() {
     ]))
     .setColumns(['Lun', 'Mié', 'Vie']);
 
-  // ---------- Sección final ----------
   var pagFinal = form.addPageBreakItem()
     .setTitle('Último paso');
 
@@ -158,21 +142,17 @@ function crearFormularioTaller() {
     ])
     .setRequired(true);
 
-  // ---------- Saltos entre secciones ----------
   instrumento.setChoices([
     instrumento.createChoice('Violín', pagViolin),
     instrumento.createChoice('Piano', pagPiano),
     instrumento.createChoice('Guitarra', pagGuitarra)
   ]);
-  pagPiano.setGoToPage(pagFinal);    // al terminar Violín → Último paso
-  pagGuitarra.setGoToPage(pagFinal); // al terminar Piano → Último paso
-                                     // al terminar Guitarra → Último paso (sigue en orden)
+  pagPiano.setGoToPage(pagFinal);
+  pagGuitarra.setGoToPage(pagFinal);
 
-  // ---------- Hoja para las respuestas ----------
-  var hoja = SpreadsheetApp.create('Respuestas – Inscripción Taller de Verano 2027');
+  var hoja = SpreadsheetApp.create('Respuestas - Inscripción Taller de Verano 2027');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, hoja.getId());
 
-  // Publicar el formulario (en cuentas nuevas de Forms)
   try { form.setPublished(true); } catch (e) {}
 
   var link = form.getPublishedUrl();
